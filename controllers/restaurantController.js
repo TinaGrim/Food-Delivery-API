@@ -2,6 +2,16 @@
 
 import Restaurant from '../models/Restaurant.js'
 export const getRestaurants = async (req, res) => {
-  const restaurants = Restaurant.find()
-  res.json({success: true, data: restaurants})
+  try {
+    
+    const restaurants = await Restaurant.find()
+    
+    if (!restaurants) {
+      return res.status(404).json({success: false, message: 'Restaurant not found'})
+    }
+    res.json({success: true, data: restaurants})
+  } catch {
+    res.json({success: false, message: err.message})
+  }
+  
 }

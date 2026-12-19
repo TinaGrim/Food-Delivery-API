@@ -2,6 +2,13 @@
 import Driver from '../models/Driver.js'
 
 export const getDrivers = async (req, res) => {
-  const drivers = await Driver.find() 
-  res.json({ success: true, data: drivers })
+  try {
+    const drivers = await Driver.find() 
+    if (!drivers) {
+      return res.status(404).json({success: false, message: 'Driver not found'})
+    }
+    res.json({ success: true, data: drivers })
+  } catch (err) {
+    res.json({success: false, message: err.message})
+  }
 }

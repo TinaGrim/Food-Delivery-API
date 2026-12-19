@@ -2,6 +2,18 @@
 import Order from '../models/Order.js'
 
 export const getOrders = async (req, res) => {
-  const orders = await Order.find();
-  res.json({success: true, data: orders})
+  try {
+
+    const orders = await Order.find();
+    if (!orders) {
+      return res.status(404).json({success: false, message: 'Order not found'})
+    }
+    res.json({success: true, data: orders})
+  } catch {
+    
+    res.json({success: false, message: err.message})
+
+  }
+
+
 };
