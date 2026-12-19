@@ -1,6 +1,7 @@
 // TODO: write the controller functions. See Part 8, endpoints 21-25.
+import Driver from '../models/Driver.js'
 
-export const driver = async (req, res) => {
-  const drivers = await 
-    res.json({success: true, data: drivers})
+export const getDriver = async (req, res) => {
+  const drivers = await Driver.find() 
+  res.json({ success: true, data: drivers })
 }
