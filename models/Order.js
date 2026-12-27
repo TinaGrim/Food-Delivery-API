@@ -6,28 +6,38 @@ const OrderItem = new mongoose.Schema({
   menuItem: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "MenuItem",
-    requied: true,
+    required: true,
   },
   name: { type: String, required: true },
   price: { type: Number, min: 0.5, required: true },
   quantity: { type: Number, min: 1, required: true },
 });
-const Order = new mongoose.Schema({
-  _id: { type: mongoose.Schema.Types.ObjectId },
-  customerName: { type: String, required: [true, 'Name is requied'] },
-  customerPhone: { type: String, required: [true, 'Name is requied'] },
-  restaurant: { type: mongoose.Schema.Types.ObjectId, ref: "Restaurant" ,required: true},
-  driver: { type: mongoose.Schema.Types.ObjectId, ref: "Driver" },
-  items: {
-    type: [OrderItem],
-    requied: true,
-    validate: {
-      validator: (item) => Array.isArray(item) && item.length >= 1,
-      message: "Order must have at least 1 item",
+const Order = new mongoose.Schema(
+  {
+    _id: { type: mongoose.Schema.Types.ObjectId },
+    customerName: { type: String, required: [true, "Name is required"] },
+    customerPhone: { type: String, required: [true, "Name is required"] },
+    restaurant: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Restaurant",
+      required: true,
+    },
+    driver: { type: mongoose.Schema.Types.ObjectId, ref: "Driver" },
+    items: {
+      type: [OrderItem],
+      required: true,
+      validate: {
+        validator: (item) => Array.isArray(item) && item.length >= 1,
+        message: "Order must have at least 1 item",
+      },
+    },
+    total: { type: Number, required: true },
+    status: {
+      type: String,
+      enum: ["pending", "preparing", "delivered", "cancelled"],
+      default: "pedding",
     },
   },
-  total: { type: Number, requied: true },
-  status: {type: String, enum: ['pending', 'preparing','delivered', 'cancelled'], default: 'pedding'},
-  timestamps: true,
-});
+  { timestamps: true },
+);
 export default mongoose.model("Order", Order);
