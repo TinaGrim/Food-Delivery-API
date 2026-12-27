@@ -14,7 +14,6 @@ const OrderItem = new mongoose.Schema({
 });
 const Order = new mongoose.Schema(
   {
-    _id: { type: mongoose.Schema.Types.ObjectId },
     customerName: { type: String, required: [true, "Name is required"] },
     customerPhone: { type: String, required: [true, "phone is required"] },
     restaurant: {

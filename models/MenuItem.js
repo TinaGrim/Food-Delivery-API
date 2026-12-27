@@ -4,7 +4,6 @@
 import mongoose from "mongoose";
 const MenuItem = new mongoose.Schema(
   {
-    _id: { type: mongoose.Schema.Types.ObjectId },
     name: { type: String, required: [true, "Name is required"] },
     description: { type: String },
     price: {

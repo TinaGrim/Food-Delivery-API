@@ -4,7 +4,6 @@
 import mongoose from "mongoose";
 const restaurant = new mongoose.Schema(
   {
-    _id: { type: mongoose.Schema.Types.ObjectId },
     name: {
       type: String,
       trim: true,
@@ -13,12 +12,12 @@ const restaurant = new mongoose.Schema(
     },
     category: {
       type: String,
-      enum: ["khmer", "chinese", "fast-food", "drink"],
+      enum: ["khmer", "chinese", "fast-food", "drinks", "other"],
       required: [true, "Category is required"],
     },
     address: { type: String, required: true },
     phone: { type: String },
-    rating: 0,
+    rating: { type: Number, default: 0, min: 0, max: 5 },
     isOpen: { type: Boolean, default: true },
   },
   { timestamps: true },

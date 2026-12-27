@@ -1,8 +1,6 @@
 // TODO: write the controller functions. See Part 4, endpoints 1-5.
 
 import Restaurant from "../models/Restaurant.js";
-import mongoose from "mongoose";
-import MenuItem from "../models/MenuItem.js";
 import Order from "../models/Order.js";
 import Review from "../models/Review.js";
 import { httpError } from "../utils/httpError.js";
@@ -74,7 +72,7 @@ export const createRestaurant = async (req, res, next) => {
       category: body.category,
       address: body.address,
       phone: body.phone,
-      isOpen: body.isOpen,
+      isOpen: body.isOpen ?? true,
       rating: 0,
     });
     res.status(201).json({ success: true, data: restaurant });

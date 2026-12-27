@@ -5,14 +5,13 @@ import mongoose from "mongoose";
 
 const Driver = new mongoose.Schema(
   {
-    _id: { type: mongoose.Schema.Types.ObjectId },
     name: { type: String, required: [true, "Name is required"], trim: true },
     phone: {
       type: String,
       required: [true, "Phone number is required"],
       unique: true,
     },
-    vechicle: {
+    vehicle: {
       type: String,
       enum: ["motorbike", "tuktuk", "car"],
       required: [true, "vehicle is required"],

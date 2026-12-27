@@ -55,7 +55,7 @@ export const getRestaurantReviews = async (req, res, next) => {
 export const createReview = async (req, res, next) => {
   try {
     const { restaurantId } = req.params;
-    if (!mongoose.isValidObjectId(restaurantId)) throw httpError(400, 'Invalid id');
+    if (!mongoose.isValidObjectId(restaurantId)) throw httpError(400, 'Invalid id cannot create review');
 
     const restaurant = await Restaurant.findById(restaurantId);
     if (!restaurant) throw httpError(404, 'Restaurant not found');

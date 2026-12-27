@@ -4,8 +4,7 @@
 import mongoose from "mongoose";
 const review = new mongoose.Schema(
   {
-    _id: { type: mongoose.Schema.Types.ObjectId },
-    restaurant: { type: mongoose.Schema.Types.ObjectId,ref: 'restaurant', required: [true,'restaurant is required'] },
+    restaurant: { type: mongoose.Schema.Types.ObjectId,ref: 'Restaurant', required: [true,'restaurant is required'] },
     customerName: {type: String, required: [true, 'Customer name is required']},
     rating: {
       type: Number,
