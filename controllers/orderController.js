@@ -5,9 +5,9 @@ export const getOrders = async (req, res) => {
   try {
 
     const orders = await Order.find();
-    if (!orders) {
-      return res.status(404).json({success: false, message: 'Order not found'})
-    }
+    // if (!orders) {
+    //   return res.status(404).json({success: false, message: 'Order not found'})
+    // }
     res.json({success: true, data: orders})
   } catch (err){
     
