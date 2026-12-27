@@ -10,7 +10,8 @@ export const getReviews = async (req, res) => {
     }
     res.json({success: true, data: reviews})
   } catch {
-    res.json({success: false, message: err.message})
+    next(err)
+    // res.json({success: false, message: err.message})
   }
   
 }

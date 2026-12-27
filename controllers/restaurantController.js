@@ -11,7 +11,8 @@ export const getRestaurants = async (req, res) => {
     }
     res.json({success: true, data: restaurants})
   } catch {
-    res.json({success: false, message: err.message})
+    next(err)
+    // res.json({success: false, message: err.message})
   }
   
 }

@@ -9,9 +9,10 @@ export const getOrders = async (req, res) => {
       return res.status(404).json({success: false, message: 'Order not found'})
     }
     res.json({success: true, data: orders})
-  } catch {
+  } catch (err){
     
-    res.json({success: false, message: err.message})
+    next(err)
+    // res.json({success: false, message: err.message})
 
   }
 
