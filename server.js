@@ -6,13 +6,15 @@ import mongoose from 'mongoose';
 const app = express();
 const PORT = process.env.PORT || 3000
 const router = express.Router();
-app.use(cors());
-app.use(express.json());
 
 
 // Middleware
+import logger from './middleware/logger.js'
+import { notFound,errorHandler } from './middleware/errorHandler.js';
 
-// TODO: add your logger middleware
+app.use(cors());
+app.use(express.json());
+app.use(logger);
 
 // Test route
 app.get('api/health', (req, res) => {
@@ -33,14 +35,11 @@ app.use('/api/restaurants', restaurantRoutes)
 app.use('/api/reviews', reviewRoutes)
 
 
-
 // TODO: add the "Route not found" handler
-// if (!driverRoutes || !menuItemRoutes || !orderRoutes || !restaurantRotues || !reviewRoutes) {
-//   console.error("Route not found")
-// }
+app.use(notFound)
 
 // TODO: add your error handler (it must be last)
-
+app.use(errorHandler)
 
 // Connect to MongoDB, then start the server
 try {
