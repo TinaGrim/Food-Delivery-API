@@ -5,7 +5,6 @@ import mongoose from 'mongoose';
 
 const app = express();
 const PORT = process.env.PORT || 3000
-const router = express.Router();
 
 
 // Middleware

@@ -7,7 +7,7 @@ const router = Router()
 
 router.get('/', getRestaurants);
 router.post('/', createRestaurant);
-router.use('/:restaurantid/reviews', nestedReviewRouter);
+router.use('/:restaurantId/reviews', nestedReviewRouter);
 router.get('/:id', getRestaurantsById)
 router.put('/:id', replaceRestaurant)
 router.delete('/:id', deleteRestaurant)

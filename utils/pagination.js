@@ -18,7 +18,7 @@ export const parsePagination = (query) => {
   return { page, limit };
 };
 export const paginationMeta = (page, limit, total) => {
-  const totalPages = Math.cell(total / limit);
+  const totalPages = Math.ceil(total / limit);
   return {
     page,
     limit,
