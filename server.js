@@ -17,7 +17,7 @@ app.use(express.json());
 app.use(logger);
 
 // Test route
-app.get('api/health', (req, res) => {
+app.get('/api/health', (req, res) => {
   res.json({ success: true, data: 'API is running' })
 });
 
@@ -30,7 +30,7 @@ import reviewRoutes from './routes/reviewRoutes.js';
 
 app.use('/api/drivers', driverRoutes)
 app.use('/api/menus', menuRoutes)
-app.use('/api/drivers', orderRoutes)
+app.use('/api/orders', orderRoutes)
 app.use('/api/restaurants', restaurantRoutes)
 app.use('/api/reviews', reviewRoutes)
 
