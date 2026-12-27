@@ -23,13 +23,13 @@ app.get('/api/health', (req, res) => {
 
 // TODO: import your routers from ./routes and use them here
 import driverRoutes from './routes/driverRoutes.js'
-import menuRoutes from './routes/menuItemRoutes.js'
+import menuItemRoutes from './routes/menuItemRoutes.js'
 import orderRoutes from './routes/orderRoutes.js'
 import restaurantRoutes from './routes/restaurantRoutes.js';
 import reviewRoutes from './routes/reviewRoutes.js';
 
 app.use('/api/drivers', driverRoutes)
-app.use('/api/menus', menuRoutes)
+app.use('/api/menu-items', menuItemRoutes)
 app.use('/api/orders', orderRoutes)
 app.use('/api/restaurants', restaurantRoutes)
 app.use('/api/reviews', reviewRoutes)
