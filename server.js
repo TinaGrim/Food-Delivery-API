@@ -5,38 +5,40 @@ import mongoose from 'mongoose';
 
 const app = express();
 const PORT = process.env.PORT || 3000
-const router = express.Router();
-app.use(cors());
-app.use(express.json());
 
 
 // Middleware
+import logger from './middleware/logger.js'
+import { notFound,errorHandler } from './middleware/errorHandler.js';
 
-// TODO: add your logger middleware
+app.use(cors());
+app.use(express.json());
+app.use(logger);
 
 // Test route
-app.get('api/health', (req, res) => {
+app.get('/api/health', (req, res) => {
   res.json({ success: true, data: 'API is running' })
 });
 
 // TODO: import your routers from ./routes and use them here
-// import driverRoutes from './routes/driverRoutes.js'
+import driverRoutes from './routes/driverRoutes.js'
+import menuItemRoutes from './routes/menuItemRoutes.js'
+import orderRoutes from './routes/orderRoutes.js'
+import restaurantRoutes from './routes/restaurantRoutes.js';
+import reviewRoutes from './routes/reviewRoutes.js';
 
-// const driverRoutes = require('./routes/driverRoutes');
-// const menuItemRoutes = require('./routes/menuItemRoutes.route');
-// const orderRoutes = require('./routes/orderRoutes.route');
-// const restaurantRotues = require('./routes/restaurantRoutes.route');
-// const reviewRoutes = require('./routes/reviewRoutes.route')
-
+app.use('/api/drivers', driverRoutes)
+app.use('/api/menu-items', menuItemRoutes)
+app.use('/api/orders', orderRoutes)
+app.use('/api/restaurants', restaurantRoutes)
+app.use('/api/reviews', reviewRoutes)
 
 
 // TODO: add the "Route not found" handler
-// if (!driverRoutes || !menuItemRoutes || !orderRoutes || !restaurantRotues || !reviewRoutes) {
-//   console.error("Route not found")
-// }
+app.use(notFound)
 
 // TODO: add your error handler (it must be last)
-
+app.use(errorHandler)
 
 // Connect to MongoDB, then start the server
 try {
