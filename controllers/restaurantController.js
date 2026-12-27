@@ -6,12 +6,13 @@ import MenuItem from "../models/MenuItem.js";
 import Order from "../models/Order.js";
 import Review from "../models/Review.js";
 import { httpError } from "../utils/httpError.js";
-import { parsePagination } from "../utils/paginatoin.js";
+import { parsePagination } from "../utils/pagination.js";
 import { parseSort } from "../utils/query.js";
+import { paginationMeta } from "../utils/pagination.js";
 
-const CATEORIES = ["khmer", "chinease", "fast-food", "drink", "other"];
+const CATEORIES = ["khmer", "chinese", "fast-food", "drinks", "other"];
 
-export const getRestaurants = async (req, res) => {
+export const getRestaurants = async (req, res, next) => {
   try {
     const { page, limit } = parsePagination(req.query);
     const filter = {};
@@ -50,7 +51,7 @@ export const getRestaurants = async (req, res) => {
     //   return res.status(404).json({success: false, message: 'Restaurant not found'})
     // }
     // res.json({success: true, data: restaurants})
-  } catch {
+  } catch (err) {
     next(err);
     // res.json({success: false, message: err.message})
   }
@@ -58,7 +59,7 @@ export const getRestaurants = async (req, res) => {
 
 export const getRestaurantsById = async (req, res, next) => {
   try {
-    const restaurant = await Restaurant.findById(req.param.id);
+    const restaurant = await Restaurant.findById(req.params.id);
     if (!restaurant) throw httpError(404, "Restaurant not found");
     res.json({ success: true, data: restaurant });
   } catch (err) {

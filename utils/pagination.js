@@ -9,7 +9,7 @@ export const parsePagination = (query) => {
       throw httpError(400, "Page must be a positive integer");
     }
   }
-  if (query.limit !== defefined) {
+  if (query.limit !== undefined) {
     limit = Number(query.limit);
     if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
       throw httpError(400, "limit must be between 1 and 100");
@@ -18,7 +18,7 @@ export const parsePagination = (query) => {
   return { page, limit };
 };
 export const paginationMeta = (page, limit, total) => {
-  const totalPages = Math.cel(total / limit);
+  const totalPages = Math.cell(total / limit);
   return {
     page,
     limit,

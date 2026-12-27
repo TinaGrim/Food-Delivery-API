@@ -1,4 +1,4 @@
-import { httpError } from "./httpError";
+import { httpError } from "./httpError.js";
 export const parseBoolean = (value, name) => {
   if (value === 'true') return true;
   if (value === 'false') return false;

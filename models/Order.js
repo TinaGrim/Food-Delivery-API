@@ -16,7 +16,7 @@ const Order = new mongoose.Schema(
   {
     _id: { type: mongoose.Schema.Types.ObjectId },
     customerName: { type: String, required: [true, "Name is required"] },
-    customerPhone: { type: String, required: [true, "Name is required"] },
+    customerPhone: { type: String, required: [true, "phone is required"] },
     restaurant: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Restaurant",
@@ -35,7 +35,7 @@ const Order = new mongoose.Schema(
     status: {
       type: String,
       enum: ["pending", "preparing", "delivered", "cancelled"],
-      default: "pedding",
+      default: "pending",
     },
   },
   { timestamps: true },

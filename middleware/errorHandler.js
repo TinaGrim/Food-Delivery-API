@@ -4,7 +4,7 @@
 export const notFound = (req, res) => {
   res.status(404).json({
     success: false,
-    message: `Route not found: ${req.method} ${req.originalUrl}`,
+    error: `Route not found: ${req.method} ${req.originalUrl}`,
   });
 };
 
@@ -21,10 +21,10 @@ export const errorHandler = (err, req, res, next) => {
   }
   else if (err.name === 'CastError') {
     status = 400;
-    message = `Invalid ${err.path}: ${err.value}`;
+    message = `Invalid id`;
   }
   else if (err.code === 11000) {
-    status = 409;
+    status = 400;
     const fields = Object.keys(err.keyValue || {}).join(', ');
     message = fields
       ? `Duplicate value for: ${fields}`
@@ -37,5 +37,5 @@ export const errorHandler = (err, req, res, next) => {
     console.warn(`WARN ${req.method} ${req.originalUrl}: ${message}`);
   }
 
-  res.status(status).json({ success: false, message });
+  res.status(status).json({ success: false, error: message });
 };

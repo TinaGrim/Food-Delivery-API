@@ -1,7 +1,7 @@
 // TODO: write the schema and model for Driver.
 // See Part 2 (Data models) on the assignment page.
 
-import mongoose, { mongo } from "mongoose";
+import mongoose from "mongoose";
 
 const Driver = new mongoose.Schema(
   {
